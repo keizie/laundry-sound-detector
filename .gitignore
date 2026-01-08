@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+dejavu.db
+ffmpeg
+ffprobe
+*.wav
+*.tar.xz
+.serena/
