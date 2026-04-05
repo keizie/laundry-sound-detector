@@ -4,35 +4,47 @@ Real-time sound event detector for LG washing machine completion chime, running 
 
 ## Approach
 
-Audio fingerprinting (Dejavu-style): fingerprint a reference chime once, then continuously match against live microphone input.
+Frequency-domain cross-correlation: load a reference chime once, then continuously match against live microphone input via sliding window.
 
 ```
-[Setup - once]
-reference_melody.wav → fingerprint → dejavu.db
-
 [Detection - always-on]
-Microphone → sliding window → match → on_detected()
+Microphone → sliding window → cross-correlate(reference) → on_detected()
 ```
 
 ## Usage
 
 ```bash
-# Step 1: fingerprint the reference chime (once)
-python setup.py
+cargo build --release
 
-# Step 2: run the detector
-python detect.py
+# Mic mode (always-on daemon)
+./target/release/laundry-detector \
+  --on-detect "notify-send 'Laundry done'" \
+  --cooldown 60
+
+# File mode (for testing)
+./target/release/laundry-detector --input tests/test_exact.wav
 ```
+
+## Options
+
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--reference` | `reference_melody.wav` | Reference chime WAV |
+| `--input` | — | WAV file input instead of microphone |
+| `--threshold` | `0.6` | Detection threshold (0.0–1.0) |
+| `--cooldown` | `30` | Seconds to suppress re-detection |
+| `--on-detect` | — | Shell command to run on detection |
+| `--once` | — | Exit after first detection |
 
 ## Constraints
 
 - Ubuntu only
 - No heavy ML/AI — pure signal processing
-- < 100 lines of application code
-- Notification out of scope for now (prints to stdout)
+- Notification via `--on-detect` shell hook
 
 ## Dependencies
 
-- `numpy`, `scipy` — signal processing
-- `pyaudio` — microphone input
-- `yt-dlp` + `ffmpeg` — reference audio acquisition
+- `cpal` — microphone input
+- `rustfft` — FFT computation
+- `hound` — WAV file reading
+- `clap` — CLI

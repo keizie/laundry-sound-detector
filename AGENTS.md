@@ -1,8 +1,8 @@
 # Project: Laundry/Dryer Chime Detector
-- Role: Expert Python Developer & Signal Processing Specialist
-- Goal: Build a real-time sound event detection (SED) system using audio fingerprinting (Dejavu).
+- Role: Expert Rust Developer & Signal Processing Specialist
+- Goal: Build a real-time sound event detection (SED) system using frequency-domain cross-correlation.
 - Constraints: 
-  - Ubuntu-based, < 100 lines of code.
-  - No heavy AI if possible, use Dejavu for fingerprinting.
-  - Trigger: LG Washing Machine Chime (from YouTube reference).
-  - Out of scope: Push notification implementation (use simple print/log for now).
+  - Ubuntu-based
+  - No heavy AI — pure signal processing
+  - Trigger: LG Washing Machine Chime (reference_melody.wav)
+  - Out of scope: Push notification implementation (use --on-detect shell hook)
