@@ -36,6 +36,29 @@ cargo build --release
 | `--on-detect` | — | Shell command to run on detection |
 | `--once` | — | Exit after first detection |
 
+## Project Structure
+
+```
+laundry-sound-detector/
+├── src/
+│   ├── main.rs          # CLI entry point (clap)
+│   ├── lib.rs           # Public module exports
+│   ├── detector.rs      # Cross-correlation engine, AudioSource trait
+│   ├── reference.rs     # Reference WAV loader
+│   ├── file.rs          # WavFileSource (file-based AudioSource)
+│   └── mic.rs           # MicSource (cpal-based AudioSource)
+├── tests/
+│   ├── detection_tests.rs
+│   ├── test_exact.wav           # Reference copy — must detect
+│   ├── test_chime_in_noise.wav  # Chime + white noise — must detect
+│   ├── test_chime_padded.wav    # Silence + chime + silence — must detect
+│   ├── test_silence.wav         # Silence only — must not detect
+│   └── test_noise.wav           # White noise only — must not detect
+├── reference_melody.wav # LG washing machine chime (reference audio)
+├── Cargo.toml
+└── AGENTS.md
+```
+
 ## Constraints
 
 - Ubuntu only
