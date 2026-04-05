@@ -1,0 +1,22 @@
+[package]
+name = "laundry-detector"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "laundry-detector"
+path = "src/main.rs"
+
+[lib]
+name = "laundry_detector"
+path = "src/lib.rs"
+
+[dependencies]
+cpal = "0.15"
+rustfft = "6"
+hound = "3"
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"
+
+[dev-dependencies]
+hound = "3"
